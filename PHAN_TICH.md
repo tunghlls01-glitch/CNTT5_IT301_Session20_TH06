@@ -11,8 +11,6 @@
 | Đo | Kích thước và số lượt tra, có giá trị mặc định | Danh sách bộ số gồm n, thời gian list, set và kích thước hai cấu trúc | Số đo phụ thuộc máy |
 | Thoát | Chọn 6 | In số bưu gửi còn lại rồi dừng | Lựa chọn khác được báo không hợp lệ |
 
-`check_code(text)` bỏ khoảng trắng hai đầu, viết hoa và kiểm tra EE + 9 chữ số + VN. Sai dạng báo `Số hiệu phải có dạng EE, 9 chữ số, VN`. Menu thêm tiền tố `Lỗi: ` cho thông báo lỗi. `has_list` và `has_set` nhận mã và trả bool.
-
 ## 2. Luồng chương trình
 
 1. Tạo Tracker từ dữ liệu mẫu và in menu.
@@ -36,16 +34,13 @@
 3. Nếu vị trí ngoài list hoặc mã tại vị trí khác mã cần phát thì báo `Không có số hiệu: <mã>`.
 4. Xóa phần tử tại vị trí đó và xóa mã khỏi set. Trả mã đã phát.
 
-Chạy tay với list mẫu 8 mã, mỗi ví dụ bắt đầu từ kho mẫu.
-
 | Mã | Các vị trí giữa được xét | Vị trí chèn | Kết quả |
 |---|---|---:|---|
 | EE100200410VN | 4, 2, 3 | 4 | Có mã, phát xong xóa vị trí 4 |
 | EE100200999VN | 4, 6, 7 | 8 | Không có, không xóa gì |
 
 ## 4. Số đo và Big-O
-
-Python 3.14.4, Windows 11, Intel64 Family 6 Model 186 Stepping 2. Dùng `timeit` đo 20.000 lượt tra cùng một danh sách truy vấn, tạo dữ liệu trước khi đo. Thời gian gồm kiểm tra dạng mã trong cả hai cách. `sys.getsizeof` đo kích thước nông của list và set, chưa tính các chuỗi dùng chung.
+Dùng `timeit` đo 20.000 lượt tra cùng một danh sách truy vấn, tạo dữ liệu trước khi đo. Thời gian gồm kiểm tra dạng mã trong cả hai cách. `sys.getsizeof` đo kích thước nông của list và set, chưa tính các chuỗi dùng chung.
 
 | n | List nhị phân (ms) | Set (ms) | List (KB) | Set (KB) |
 |---:|---:|---:|---:|---:|
@@ -53,15 +48,11 @@ Python 3.14.4, Windows 11, Intel64 Family 6 Model 186 Stepping 2. Dùng `timeit`
 | 200.000 | 43,82 | 23,84 | 1.562,55 | 8.192,21 |
 | 400.000 | 33,87 | 18,85 | 3.125,05 | 16.384,21 |
 
-Thời gian thay đổi theo tải máy và dữ liệu truy vấn. List luôn cần dịch phần tử khi chèn hoặc xóa ở giữa.
-
 | Thao tác | List đã xếp | Set |
 |---|---|---|
 | Tra | O(log n) | Trung bình O(1), xấu nhất O(n) |
 | Nhận | Tìm vị trí O(log n), chèn O(n) | Trung bình O(1) |
 | Phát xong | Tìm O(log n), xóa O(n) | Trung bình O(1) |
-
-Tracker giữ cả hai nên nhận và phát vẫn tốn O(n) do thao tác với list.
 
 ## 5. Chọn list hay set
 
